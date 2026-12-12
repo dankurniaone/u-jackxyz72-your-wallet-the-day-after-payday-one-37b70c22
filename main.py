@@ -1,21 +1,19 @@
-#!/usr/bin/env python3
-"""Writes the wallet's one honest line to entry.txt in the output dir."""
-
 import os
 
 LINE = (
-    "Forty-one dollars left and you just whispered 'we deserve this' "
-    "to a $38 candle. I am a wallet, not a co-conspirator."
+    "Payday you fed me $3,100. By 9 a.m. rent evicted $1,550, "
+    "your ex's birthday dinner took $180, and now I'm subletting "
+    "my card slot to a bus pass."
 )
 
 
-def main() -> None:
-    assert 1 <= len(LINE) <= 200, "entry must fit the 1-200 character gate"
-    assert "\n" not in LINE and "  " not in LINE, "one clean line only"
+def main():
+    assert 1 <= len(LINE) <= 200 and LINE.strip(), "line outside the 1-200 gate"
+    assert "\n" not in LINE and "  " not in LINE, "one line, single spaces"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
